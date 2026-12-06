@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/06 11:29:09 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:33:03 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	lister_hlper_ps(char **av, int *i, int checker, t_list **header)
 
 	if (av[*i][0] == '-' && av[*i][1] == '-')
 	{
-		checker = flag_detector(av[*i]);
+		checker = flag_brancher(av[*i]);
 		if (checker == -1)
 			return (-1);
 	}
@@ -64,7 +64,7 @@ int	main(int ac, char **av)
 
 	i = 1;
 	if (ac <= 1)
-		return (0);
+		write(2, "Error\n", 6);
 	checker = lister_ps(av, &i);
 	if (checker == -1)
 		write(2, "Error\n", 6);

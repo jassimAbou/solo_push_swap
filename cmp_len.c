@@ -6,13 +6,13 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:34:05 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/06 11:28:46 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:35:54 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	strncmp_ps(const char *s1,const char *s2, size_t n)
+int	strncmp_ps(char *s1, char *s2, size_t n)
 {
 	size_t	i;
 
@@ -29,7 +29,7 @@ int	strncmp_ps(const char *s1,const char *s2, size_t n)
 	return (1);
 }
 
-int	strlen_ps(const char *str)
+int	strlen_ps(char *str)
 {
 	int	i;
 

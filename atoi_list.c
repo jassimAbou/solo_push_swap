@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/06 11:11:22 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:29:17 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,12 @@ int	atoi_ps(char *str, long *res)
 	if (!(str[i] >= '0' && str[i] <= '9'))
 		return (-1);
 	while (str[i] >= '0' && str[i] <= '9')
-		*res = *res * 10 + (str[i++] - '0');
+	{
+		*res = *res * 10 + (str[i++] - '0');	
+		if ((*res < INT_MIN || *res > INT_MAX) || str[i] != '\0')
+			return (-1);
+	}
 	*res = *res * sign;
-	if ((*res < INT_MIN || *res > INT_MAX) || str[i] != '\0')
-		return (-1);
 	return (1);
 }
 
@@ -55,30 +57,29 @@ int check_dup(t_list *header)
 	}
 	return (1);
 }
-int flag_detector(char *str)
+int flag_brancher(char *str)
 {
 	if (strncmp_ps("--simple", str, 8) == 1)
 	{
-		
+		simple_ps();
 	}
 	else if (strncmp_ps("--medium", str, 8) == 1)
 	{
-		
+		medium_ps();
 	}
 	else if (strncmp_ps("--complex", str, 9) == 1)
 	{
-		
+		complex_ps();	
 	}
 	else if (strncmp_ps("--adaptive", str, 10) == 1)
 	{
-		
+		adaprive_ps();	
 	}
 	else if (strncmp_ps("--bench", str, 7) == 1)
 	{
-		
+		bench_ps();
 	}
 	else
 		return (-1);
 	return (1);
 }
-
