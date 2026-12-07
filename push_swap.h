@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/06 14:35:33 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:34:19 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ int		check_dup(t_list *header);
 int		flag_brancher(char *str);
 int		strncmp_ps(char *s1, char *s2, size_t n);
 int		strlen_ps(char *str);
-int		lister_hlper_ps(char **av, int *i, int checker, t_list **header);
+int		lister_hlper_ps(char **av, int *i, t_list **header);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/06 14:29:17 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:23:51 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,12 @@ int	atoi_ps(char *str, long *res)
 		return (-1);
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		*res = *res * 10 + (str[i++] - '0');	
-		if ((*res < INT_MIN || *res > INT_MAX) || str[i] != '\0')
+		*res = *res * 10 + (str[i++] - '0');
+		if ((*res < INT_MIN || *res > INT_MAX))
 			return (-1);
 	}
+	if (str[i] != '\0')
+		return (-1);
 	*res = *res * sign;
 	return (1);
 }
