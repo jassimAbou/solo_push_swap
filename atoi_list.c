@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/07 12:23:51 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:09:52 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,29 +59,23 @@ int check_dup(t_list *header)
 	}
 	return (1);
 }
-int flag_brancher(char *str)
+int flag_brancher(char *str, t_all *pswap)
 {
+	int	checker;
+
 	if (strncmp_ps("--simple", str, 8) == 1)
-	{
-		simple_ps();
-	}
+		checker = simple_ps(pswap);
 	else if (strncmp_ps("--medium", str, 8) == 1)
-	{
-		medium_ps();
-	}
+		checker = medium_ps(pswap);
 	else if (strncmp_ps("--complex", str, 9) == 1)
-	{
-		complex_ps();	
-	}
+		checker = complex_ps(pswap);	
 	else if (strncmp_ps("--adaptive", str, 10) == 1)
-	{
-		adaprive_ps();	
-	}
+		checker = adaprive_ps(pswap);	
 	else if (strncmp_ps("--bench", str, 7) == 1)
-	{
-		bench_ps();
-	}
+		checker = bench_ps(pswap);
 	else
+		return (-1);
+	if (checker == -1)
 		return (-1);
 	return (1);
 }

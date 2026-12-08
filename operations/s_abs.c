@@ -6,13 +6,23 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:44:39 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/07 11:45:04 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:29:45 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	sa()
+void sa(t_list *a)
+{
+	 
+}
+
+void sb(t_list *b)
+{
+	
+}
+
+void ss(t_list *a, t_list *b)
 {
 	
 }

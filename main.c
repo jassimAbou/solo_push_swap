@@ -6,21 +6,21 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/07 14:08:53 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:28:00 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	lister_hlper_ps(char **av, int *i, t_list **header)
+int	lister_hlper_ps(char **av, int *i, t_all *pswap)
 {
 	t_list	*temp;
 	long	res;
 
 	if (av[*i][0] == '-' && av[*i][1] == '-')
 	{
-		flag_brancher(av[*i]);
-		if (flag_brancher(av[*i]) == -1)
+		flag_brancher(av[*i], pswap);
+		if (flag_brancher(av[*i], pswap) == -1)
 			return (-1);
 	}
 	else
@@ -30,25 +30,26 @@ int	lister_hlper_ps(char **av, int *i, t_list **header)
 		temp = lstnew_ps(res);
 		if (!temp)
 			return (-1);
-		lstadd_back_ps(header, temp);
+		lstadd_back_ps(&pswap->a, temp);
 	}
 	return (1);
 }
 int	lister_ps(char **av, int *i)
 {
-	t_list	*header;
+	t_all	*pswap;
 
-
-	header = NULL;
+	pswap = malloc(sizeof(t_all));	
+	if (!pswap)
+		return (-1);
 	while (av[*i])
 	{
-		lister_hlper_ps(av, i, &header);
-		if (lister_hlper_ps(av, i, &header) == -1)
+		lister_hlper_ps(av, i, pswap);
+		if (lister_hlper_ps(av, i, pswap) == -1)
 			return (-1);
 		(*i)++;
 	}
-	check_dup(header);
-	if (check_dup(header) == -1)
+	check_dup(pswap->a);
+	if (check_dup(pswap->a) == -1)
 		return (-1);
 	return (1);
 }
@@ -56,13 +57,12 @@ int	lister_ps(char **av, int *i)
 int	main(int ac, char **av)
 {
 	int	i;
-	int	checker;
 
-	i = 1;
 	if (ac <= 1)
 		write(2, "Error\n", 6);
-	checker = lister_ps(av, &i);
-	if (checker == -1)
+	i = 1;
+	lister_ps(av, &i);
+	if (lister_ps(av, &i) == -1)
 		write(2, "Error\n", 6);
 	return (0);
 }
