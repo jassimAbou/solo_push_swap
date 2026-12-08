@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 14:29:17 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:19:16 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ typedef struct s_list
 {
 	int				content;
 	struct s_list	*next;
+	struct s_list	*prev;
 }					t_list;
 
 typedef struct s_op
@@ -45,20 +46,21 @@ typedef struct s_stack
 	int		size;	
 }			t_stack;
 
-typedef struct s_all
-{
-	t_stack	*a;
-	t_stack	*b;
-	t_op	*op;
-}			t_all;
-
 typedef enum s_strategy
 {
-	LVL1,
-	LVL2,
-	LVL3,
-	ADAPT
+	SIMPLE,
+	MEDIUM,
+	COMPLEXE,
+	ADAPTIVE
 }	t_strategy;
+
+typedef struct s_all
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_op		*op;
+	t_strategy	levels;
+}			t_all;
 
 int		lister_ps(char **av, int *i);
 int		lister_hlper_ps(char **av, int *i, t_all *pswap);
@@ -85,16 +87,16 @@ int		bench_ps(t_all *pswap);
 
 // operations
 
-void sa(t_list *a);
-void sb(t_list *b);
-void ss(t_list *a, t_list *b);
-void pa(t_all *pswap);
-void pb(t_all *pswap);
-void ra(t_all *pswap);
-void rb(t_all *pswap);
-void rr(t_all *pswap);
-void rra(t_all *pswap);
-void rrb(t_all *pswap);
-void rrr(t_all *pswap);
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+void	pa(t_stack *pswap);
+void	pb(t_stack *pswap);
+void	ra(t_stack *pswap);
+void	rb(t_stack *pswap);
+void	rr(t_stack *pswap);
+void	rra(t_stack *pswap);
+void	rrb(t_stack *pswap);
+void	rrr(t_stack *pswap);
 
 #endif

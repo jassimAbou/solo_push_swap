@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 12:28:00 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:47:54 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	lister_hlper_ps(char **av, int *i, t_all *pswap)
 		temp = lstnew_ps(res);
 		if (!temp)
 			return (-1);
-		lstadd_back_ps(&pswap->a, temp);
+		lstadd_back_ps(pswap->a->head, temp);
+		pswap->a->tail = temp;
 	}
 	return (1);
 }

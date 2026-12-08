@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 13:09:52 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:27:21 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,15 +64,15 @@ int flag_brancher(char *str, t_all *pswap)
 	int	checker;
 
 	if (strncmp_ps("--simple", str, 8) == 1)
-		checker = simple_ps(pswap);
+		pswap->levels = SIMPLE;
 	else if (strncmp_ps("--medium", str, 8) == 1)
-		checker = medium_ps(pswap);
+		pswap->levels = MEDIUM;
 	else if (strncmp_ps("--complex", str, 9) == 1)
-		checker = complex_ps(pswap);	
+		pswap->levels = COMPLEXE;
 	else if (strncmp_ps("--adaptive", str, 10) == 1)
-		checker = adaprive_ps(pswap);	
+		pswap->levels = ADAPTIVE;
 	else if (strncmp_ps("--bench", str, 7) == 1)
-		checker = bench_ps(pswap);
+		checker = bench_ps(pswap);  // check this if to remove it
 	else
 		return (-1);
 	if (checker == -1)

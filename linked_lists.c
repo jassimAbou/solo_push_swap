@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:20:09 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/07 14:07:28 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:01:22 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,13 +37,14 @@ void	lstadd_back_ps(t_list **lst, t_list *new)
 {
 	t_list	*end;
 
-	if (!lst || !new)
+	if (!lst || !new)             
 		return ;
-	if (!*lst)
+	if (!*lst  )
 	{
 		*lst = new;
 		return ;
 	}
 	end = lstlast_ps(*lst);
 	end->next = new;
+	new->prev = end;
 }
