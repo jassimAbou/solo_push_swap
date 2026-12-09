@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 17:19:16 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:13:09 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,16 +87,16 @@ int		bench_ps(t_all *pswap);
 
 // operations
 
-void	sa(t_stack *a);
-void	sb(t_stack *b);
-void	ss(t_stack *a, t_stack *b);
-void	pa(t_stack *pswap);
-void	pb(t_stack *pswap);
-void	ra(t_stack *pswap);
-void	rb(t_stack *pswap);
-void	rr(t_stack *pswap);
-void	rra(t_stack *pswap);
-void	rrb(t_stack *pswap);
-void	rrr(t_stack *pswap);
+void	swap_ps(t_stack *a_or_b);
+void	sa(t_all *pswap);
+void	sb(t_all *pswap);
+void	ss(t_all *pswap);
+
+void	pa(t_all *pswap);
+void	pb(t_all *pswap);
+
+void	rotate_ps(t_stack *a_or_b);
+void	ra(t_all *pswap);
+void	rb(t_all *pswap);
 
 #endif
