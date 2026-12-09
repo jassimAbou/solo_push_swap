@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/09 17:13:09 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:35:23 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,8 +95,9 @@ void	ss(t_all *pswap);
 void	pa(t_all *pswap);
 void	pb(t_all *pswap);
 
-void	rotate_ps(t_stack *a_or_b);
-void	ra(t_all *pswap);
-void	rb(t_all *pswap);
+void	rev_rotate_ps(t_stack *a_or_b);
+void	rra(t_all *pswap);
+void	rrb(t_all *pswap);
+void	rrr(t_all *pswap);
 
 #endif
