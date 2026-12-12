@@ -6,13 +6,13 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:44:01 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/07 11:24:47 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:26:25 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-int	simple_ps()
+int	simple_ps(t_all *pswap)
 {
 	
 }

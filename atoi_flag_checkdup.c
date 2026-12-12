@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   atoi_list.c                                        :+:      :+:    :+:   */
+/*   atoi_flag_checkdup.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 17:27:21 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:54:38 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,13 @@ int flag_brancher(char *str, t_all *pswap)
 {
 	int	checker;
 
+	checker = 1;
 	if (strncmp_ps("--simple", str, 8) == 1)
 		pswap->levels = SIMPLE;
 	else if (strncmp_ps("--medium", str, 8) == 1)
 		pswap->levels = MEDIUM;
 	else if (strncmp_ps("--complex", str, 9) == 1)
-		pswap->levels = COMPLEXE;
+		pswap->levels = COMPLEX;
 	else if (strncmp_ps("--adaptive", str, 10) == 1)
 		pswap->levels = ADAPTIVE;
 	else if (strncmp_ps("--bench", str, 7) == 1)

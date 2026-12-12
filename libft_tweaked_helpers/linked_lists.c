@@ -6,11 +6,11 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:20:09 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/08 17:01:22 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:42:34 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_list	*lstnew_ps(int content)
 {
@@ -21,6 +21,8 @@ t_list	*lstnew_ps(int content)
 		return (NULL);
 	node->content = content;
 	node->next = NULL;
+	node->prev = NULL;
+	node->index = -1;
 	return (node);
 }
 
@@ -39,7 +41,7 @@ void	lstadd_back_ps(t_list **lst, t_list *new)
 
 	if (!lst || !new)             
 		return ;
-	if (!*lst  )
+	if (!*lst)
 	{
 		*lst = new;
 		return ;
@@ -47,4 +49,16 @@ void	lstadd_back_ps(t_list **lst, t_list *new)
 	end = lstlast_ps(*lst);
 	end->next = new;
 	new->prev = end;
+}
+
+void	free_node_ps(t_list *lst)
+{
+	if (!lst)
+		return ;
+	while (lst->next)
+	{
+		lst = lst->next;
+		free(lst->prev);
+	}
+	free(lst);
 }
