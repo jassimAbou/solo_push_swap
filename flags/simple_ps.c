@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   simple_ps.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: jaboulka <jaboulka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:44:01 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/12 18:49:55 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:41:28 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void rev_or_rotate(t_all *pswap, int i)
+static void rev_or_rot_simple(t_all *pswap, int i)
 {
 	if (i <= pswap->a->size / 2)
 	{
@@ -51,7 +51,7 @@ static void	min_index_founder(t_all *pswap)
 		}
 		temp = temp->next;
 	}
-	rev_or_rotate(pswap, i);
+	rev_or_rot_simple(pswap, i);
 }
 
 int	simple_ps(t_all *pswap)

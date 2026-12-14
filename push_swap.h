@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: jaboulka <jaboulka@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/12 15:18:56 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:37:36 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,9 @@ int		strncmp_ps(char *s1, char *s2, size_t n);
 int		strlen_ps(char *str);
 
 // strategiers
+
+void	indexing_ps(t_all *pswap);
+int		square_root_ps(int n, t_all *pswap);
 
 int		simple_ps(t_all *pswap);
 int		medium_ps(t_all *pswap);
