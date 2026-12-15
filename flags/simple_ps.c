@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple_ps.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:44:01 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/14 19:41:28 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:29:18 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,21 +54,12 @@ static void	min_index_founder(t_all *pswap)
 	rev_or_rot_simple(pswap, i);
 }
 
-int	simple_ps(t_all *pswap)
+void	simple_ps(t_all *pswap)
 {
 	while (pswap->a->size > 0)
-	{
 		min_index_founder(pswap);
-		pswap->a->size--;
-		pswap->b->size++;
-	}
 	while (pswap->b->size > 0)
-	{
-		pb(pswap);
-		pswap->a->size++;
-		pswap->b->size--;
-	}
-	// return ();
+		pa(pswap);
 }
 
 

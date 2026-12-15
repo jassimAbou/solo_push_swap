@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/14 20:37:36 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:02:06 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ typedef struct s_stack
 {
 	t_list	*head;
 	t_list	*tail;
-	int		size;	
+	int		size;
 }			t_stack;
 
 typedef enum s_strategy
@@ -67,7 +67,7 @@ int		lister_ps(char **av, t_all *pswap);
 int		lister_hlper_ps(char **av, int *i, t_all *pswap);
 int		atoi_ps(char *str, long *res);
 
-// list manipulation functions
+/*list manipulation functions*/
 
 int		all_init(t_all **pswap);
 void	freeyer_ps(t_all *pswap);
@@ -82,18 +82,18 @@ int		flag_brancher(char *str, t_all *pswap);
 int		strncmp_ps(char *s1, char *s2, size_t n);
 int		strlen_ps(char *str);
 
-// strategiers
+/*strategies*/
 
 void	indexing_ps(t_all *pswap);
-int		square_root_ps(int n, t_all *pswap);
+int		square_root_ps(int n);
 
-int		simple_ps(t_all *pswap);
-int		medium_ps(t_all *pswap);
-int		complex_ps(t_all *pswap);
-int		adaptive_ps(t_all *pswap);
+void	simple_ps(t_all *pswap);
+void	medium_ps(t_all *pswap);
+void	complex_ps(t_all *pswap);
+void	adaptive_ps(t_all *pswap);
 int		bench_ps(t_all *pswap);
 
-// operations
+/*operationsv*/
 
 void	swap_ps(t_stack *a_or_b);
 void	sa(t_all *pswap);

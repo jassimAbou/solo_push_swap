@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algo_helpers.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:57:49 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/14 20:37:57 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:10:59 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	indexing_ps(t_all *pswap)
 	{
 		temp = pswap->a->head;
 		min_pos = pswap->a->head;
-		while(min_pos->index != -1)
+		while (min_pos && min_pos->index != -1)
 			min_pos = min_pos->next;
 		while (temp)
 		{
@@ -39,38 +39,14 @@ void	indexing_ps(t_all *pswap)
 	}
 }
 
-int	square_root_ps(int n, t_all *pswap)
+int	square_root_ps(int n)
 {
 	int	i;
 
 	i = 0;
-	while (i * i < n)  // treat the overflow of int * int
+	while ((long)i * i < n)
 		i++;
+	if (i == 0)
+		return (1);
 	return (i);
 }
-// #include <stdio.h>
-// int main(int ac, char **av)
-// {
-// 	t_all	*pswap;
-// 	int		i;
-// 	t_list	*temp;
-// 	long	res;
-
-// 	i = 1;
-// 	all_init(&pswap);
-// 	while (av[i])
-// 	{
-// 		atoi_ps(av[i], &res);
-// 		temp = lstnew_ps(res);
-// 		lstadd_back_ps(&pswap->a->head, temp);
-// 		i++;
-// 	}
-// 	indexing_ps(pswap);
-// 	temp = pswap->a->head;
-// 	while (temp)
-// 	{
-// 		printf("%d --> %d\n", temp->content, temp->index);
-// 		temp = temp->next;
-// 	}
-// 	return (0);
-// }
