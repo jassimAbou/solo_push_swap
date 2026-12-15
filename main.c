@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/14 13:34:11 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:38:38 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	lister_hlper_ps(char **av, int *i, t_all *pswap)
 		if (atoi_ps(av[*i], &res) == -1)
 			return (-1);
 		temp = lstnew_ps(res);
-		if (!temp)
+		if (!temp) // i need t free all the previous nodes if 
 			return (-1);
 		lstadd_back_ps(&pswap->a->head, temp);
 		pswap->a->tail = temp;
@@ -63,7 +63,7 @@ int	main(int ac, char **av)
 
 	if (ac <= 1)
 	{
-		write(2, "Error\n", 6);
+		// write(2, "Error\n", 6);
 		return (0);
 	}
 	checker = all_init(&pswap);
