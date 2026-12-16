@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 12:59:17 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:32:36 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,8 @@ typedef enum s_strategy
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
-	ADAPTIVE
+	ADAPTIVE,
+	ALREADY
 }	t_strategy;
 
 typedef struct s_all
@@ -61,13 +62,15 @@ typedef struct s_all
 	t_stack		b;
 	t_op		op;
 	t_strategy	levels;
+	double		disorder;
+	int			bench;
+	int			op_write;
 }	t_all;
 
 /*parsing*/
 
 void	all_init(t_all *pswap);
-int		parsing_ps(char **av, t_all *pswap);
-int		parsing_helper_ps(char **av, int *i, t_all *pswap);
+int		parsing_ps(char **av, int *i, t_all *pswap);
 int		check_dup(t_list *header);
 int		atoi_ps(char *str, long *res);
 int		flag_brancher(char *str, t_all *pswap);
@@ -79,7 +82,7 @@ t_list	*lstnew_ps(int content);
 void	lstadd_back_ps(t_all *pswap, t_list *new);
 t_list	*lstlast_ps(t_list *lst);
 
-int	strcmp_ps(char *s1, char *s2);
+int		strcmp_ps(char *s1, char *s2);
 int		strlen_ps(char *str);
 
 char	*substr_ps(char *s, unsigned int start, size_t len);
@@ -95,11 +98,9 @@ void	simple_ps(t_all *pswap);
 void	medium_ps(t_all *pswap);
 void	complex_ps(t_all *pswap);
 void	adaptive_ps(t_all *pswap);
-int		bench_ps(t_all *pswap);
 
 /*operations*/
 
-void	swap_ps(t_stack *a_or_b);
 void	sa(t_all *pswap);
 void	sb(t_all *pswap);
 void	ss(t_all *pswap);
@@ -107,12 +108,10 @@ void	ss(t_all *pswap);
 void	pa(t_all *pswap);
 void	pb(t_all *pswap);
 
-void	rev_rotate_ps(t_stack *a_or_b);
 void	rra(t_all *pswap);
 void	rrb(t_all *pswap);
 void	rrr(t_all *pswap);
 
-void	rotate_ps(t_stack *a_or_b);
 void	ra(t_all *pswap);
 void	rb(t_all *pswap);
 void	rr(t_all *pswap);

@@ -6,42 +6,44 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:17:32 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/09 16:50:06 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:42:40 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-void	pa(t_all *pswap)
+static void push_ps(t_stack *in, t_stack *going)
 {
 	t_list	*temp;
 
-	if (!(pswap->b->head))
+	if (!(in->head))
 		return ;
-	if (pswap->b->head->next)
-		pswap->b->head->next->prev = NULL;
-	temp = pswap->a->head;
-	pswap->a->head = pswap->b->head;
-	pswap->b->head = pswap->b->head->next;
-	pswap->a->head->next = temp;
-	temp->prev = pswap->a->head;
-	pswap->op->pa++;
+	temp = going->head;
+	going->head = in->head;
+	in->head = in->head->next;
+	if (in->head)
+		in->head->prev = NULL;
+	else
+		in->tail = NULL;
+	going->head->next = temp;
+	if (temp)
+		temp->prev = going->head;
+	else
+		going->tail = going->head;
+	going->size++;
+	in->size--;
+}
+
+void	pa(t_all *pswap)
+{
+	push_ps(&pswap->b, &pswap->a);
+	pswap->op.pa++;
 	write(1, "pa\n", 3);
 }
 
 void	pb(t_all *pswap)
 {
-	t_list	*temp;
-
-	if (!(pswap->a->head))
-		return ;
-	if (pswap->a->head->next)
-		pswap->a->head->next->prev = NULL;
-	temp = pswap->b->head;
-	pswap->b->head = pswap->a->head;
-	pswap->a->head = pswap->a->head->next;
-	pswap->b->head->next = temp;
-	temp->prev = pswap->b->head;
-	pswap->op->pb++;
+	push_ps(&pswap->a, &pswap->b);
+	pswap->op.pb++;
 	write(1, "pb\n", 3);
 }

@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 12:32:53 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:38:30 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,22 +61,17 @@ int	check_dup(t_list *header)
 
 int	flag_brancher(char *str, t_all *pswap)
 {
-	int	checker;
-
-	checker = 1;
-	if (strncmp_ps("--simple", str, 8) == 1)
+	if (strcmp_ps("--simple", str) == 1)
 		pswap->levels = SIMPLE;
-	else if (strncmp_ps("--medium", str, 8) == 1)
+	else if (strcmp_ps("--medium", str) == 1)
 		pswap->levels = MEDIUM;
-	else if (strncmp_ps("--complex", str, 9) == 1)
+	else if (strcmp_ps("--complex", str) == 1)
 		pswap->levels = COMPLEX;
-	else if (strncmp_ps("--adaptive", str, 10) == 1)
+	else if (strcmp_ps("--adaptive", str) == 1)
 		pswap->levels = ADAPTIVE;
-	else if (strncmp_ps("--bench", str, 7) == 1)
-		checker = bench_ps(pswap);
+	else if (strcmp_ps("--bench", str) == 1)
+		pswap->bench = 1;
 	else
-		return (-1);
-	if (checker == -1)
 		return (-1);
 	return (1);
 }

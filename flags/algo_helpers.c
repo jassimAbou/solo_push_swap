@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:57:49 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/15 12:10:59 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:42:12 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,15 @@ void	indexing_ps(t_all *pswap)
 	int		i;
 
 	i = 0;
-	head_anchor = pswap->a->head;
+	head_anchor = pswap->a.head;
 	while (head_anchor)
 	{
-		temp = pswap->a->head;
-		min_pos = pswap->a->head;
+		temp = pswap->a.head;
+		min_pos = pswap->a.head;
 		while (min_pos && min_pos->index != -1)
 			min_pos = min_pos->next;
+		if (!min_pos)
+			break ;
 		while (temp)
 		{
 			if (temp->index == -1 && min_pos->content > temp->content)

@@ -6,41 +6,41 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:44:39 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/09 17:13:27 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:42:58 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-void	swap_ps(t_stack *a_or_b)
+static void	swap_ps(t_stack *a_or_b)
 {
 	int	temp;
 
-	if (!(a_or_b->head->next) || !a_or_b->head)
+	if (!a_or_b->head || !(a_or_b->head->next))
 		return ;
 	temp = a_or_b->head->next->content;
 	a_or_b->head->next->content = a_or_b->head->content;
 	a_or_b->head->content = temp;
 }
 
-void sa(t_all *pswap)
+void	sa(t_all *pswap)
 {
-	swap(pswap->a);
-	pswap->op->sa++;
+	swap_ps(&pswap->a);
+	pswap->op.sa++;
 	write(1, "sa\n", 3);
 }
 
-void sb(t_all *pswap)
+void	sb(t_all *pswap)
 {
-	swap(pswap->b);
-	pswap->op->sb++;
+	swap_ps(&pswap->b);
+	pswap->op.sb++;
 	write(1, "sb\n", 3);
 }
 
-void ss(t_all *pswap)
+void	ss(t_all *pswap)
 {
-	swap(pswap->a);
-	swap(pswap->b);
-	pswap->op->ss++;
+	swap_ps(&pswap->a);
+	swap_ps(&pswap->b);
+	pswap->op.ss++;
 	write(1, "ss\n", 3);
 }
