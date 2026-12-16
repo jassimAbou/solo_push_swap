@@ -6,61 +6,58 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 13:44:01 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/15 12:29:18 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 09:51:08 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void rev_or_rot_simple(t_all *pswap, int i)
+static void	rev_or_rot_simple(t_all *pswap, int min_pos)
 {
-	if (i <= pswap->a->size / 2)
+	if (min_pos <= pswap->a->size / 2)
 	{
-		while (i > 0)
+		while (min_pos > 0)
 		{
 			ra(pswap);
-			i--;
+			min_pos--;
 		}
 	}
-	else if (i > pswap->a->size / 2)
+	else if (min_pos > pswap->a->size / 2)
 	{
-		while (i < pswap->a->size)
+		while (min_pos < pswap->a->size)
 		{
 			rra(pswap);
-			i++;
+			min_pos++;
 		}
 	}
 	pb(pswap);
 }
 
-static void	min_index_founder(t_all *pswap)
+void	simple_ps(t_all *pswap)
 {
 	t_list	*temp;
 	int		min;
-	int		i;
+	int		min_pos;
+	int		pos;
 
-	temp = pswap->a->head;
-	i = 0;
-	min = temp->content;
-	while (temp->next)
-	{
-		if (min > temp->next->content)
-		{
-			min = temp->next->content;
-			i++;
-		}
-		temp = temp->next;
-	}
-	rev_or_rot_simple(pswap, i);
-}
-
-void	simple_ps(t_all *pswap)
-{
 	while (pswap->a->size > 0)
-		min_index_founder(pswap);
+	{
+		temp = pswap->a->head;
+		min_pos = 0;
+		pos = 0;
+		min = temp->content;
+		while (temp->next)
+		{
+			if (min > temp->next->content)
+			{
+				min = temp->next->content;
+				min_pos = pos + 1;
+			}
+			pos++;
+			temp = temp->next;
+		}
+		rev_or_rot_simple(pswap, min_pos);
+	}
 	while (pswap->b->size > 0)
 		pa(pswap);
 }
-
-
-

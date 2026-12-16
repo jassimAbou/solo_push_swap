@@ -6,12 +6,11 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/15 17:37:05 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:32:53 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
+#include "../push_swap.h"
 
 int	atoi_ps(char *str, long *res)
 {
@@ -32,7 +31,7 @@ int	atoi_ps(char *str, long *res)
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		*res = *res * 10 + (str[i++] - '0');
-		if ((*res * sign < INT_MIN || *res > INT_MAX))
+		if ((*res * sign < INT_MIN || *res * sign > INT_MAX))
 			return (-1);
 	}
 	if (str[i] != '\0')
@@ -41,7 +40,7 @@ int	atoi_ps(char *str, long *res)
 	return (1);
 }
 
-int check_dup(t_list *header)
+int	check_dup(t_list *header)
 {
 	t_list	*outer_header;
 
@@ -59,7 +58,8 @@ int check_dup(t_list *header)
 	}
 	return (1);
 }
-int flag_brancher(char *str, t_all *pswap)
+
+int	flag_brancher(char *str, t_all *pswap)
 {
 	int	checker;
 
@@ -73,7 +73,7 @@ int flag_brancher(char *str, t_all *pswap)
 	else if (strncmp_ps("--adaptive", str, 10) == 1)
 		pswap->levels = ADAPTIVE;
 	else if (strncmp_ps("--bench", str, 7) == 1)
-		checker = bench_ps(pswap);  // check this if to remove it
+		checker = bench_ps(pswap);
 	else
 		return (-1);
 	if (checker == -1)

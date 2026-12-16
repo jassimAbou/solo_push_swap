@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/15 12:02:06 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:59:17 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef struct s_list
 	int				index;
 	struct s_list	*next;
 	struct s_list	*prev;
-}					t_list;
+}	t_list;
 
 typedef struct s_op
 {
@@ -38,14 +38,14 @@ typedef struct s_op
 	int	rra;
 	int	rrb;
 	int	rrr;
-}		t_op;
+}	t_op;
 
 typedef struct s_stack
 {
 	t_list	*head;
 	t_list	*tail;
 	int		size;
-}			t_stack;
+}	t_stack;
 
 typedef enum s_strategy
 {
@@ -57,30 +57,34 @@ typedef enum s_strategy
 
 typedef struct s_all
 {
-	t_stack		*a;
-	t_stack		*b;
-	t_op		*op;
+	t_stack		a;
+	t_stack		b;
+	t_op		op;
 	t_strategy	levels;
-}			t_all;
+}	t_all;
 
-int		lister_ps(char **av, t_all *pswap);
-int		lister_hlper_ps(char **av, int *i, t_all *pswap);
-int		atoi_ps(char *str, long *res);
+/*parsing*/
 
-/*list manipulation functions*/
-
-int		all_init(t_all **pswap);
-void	freeyer_ps(t_all *pswap);
+void	all_init(t_all *pswap);
+int		parsing_ps(char **av, t_all *pswap);
+int		parsing_helper_ps(char **av, int *i, t_all *pswap);
 int		check_dup(t_list *header);
-t_list	*lstnew_ps(int content);
-void	lstadd_back_ps(t_list **lst, t_list *new);
-t_list	*lstlast_ps(t_list *lst);
-void	free_node_ps(t_list *lst);
-void	is_zero_ps(t_op *operations);
-
+int		atoi_ps(char *str, long *res);
 int		flag_brancher(char *str, t_all *pswap);
-int		strncmp_ps(char *s1, char *s2, size_t n);
+void	freeyer_ps(t_all *pswap);
+
+/*libft tweaked functions*/
+
+t_list	*lstnew_ps(int content);
+void	lstadd_back_ps(t_all *pswap, t_list *new);
+t_list	*lstlast_ps(t_list *lst);
+
+int	strcmp_ps(char *s1, char *s2);
 int		strlen_ps(char *str);
+
+char	*substr_ps(char *s, unsigned int start, size_t len);
+void	*calloc_ps(size_t nmemb, size_t size);
+char	**split_ps(char *s, char c);
 
 /*strategies*/
 
@@ -93,7 +97,7 @@ void	complex_ps(t_all *pswap);
 void	adaptive_ps(t_all *pswap);
 int		bench_ps(t_all *pswap);
 
-/*operationsv*/
+/*operations*/
 
 void	swap_ps(t_stack *a_or_b);
 void	sa(t_all *pswap);

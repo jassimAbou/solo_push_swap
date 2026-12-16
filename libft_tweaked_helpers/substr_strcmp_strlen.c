@@ -1,31 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cmp_len.c                                          :+:      :+:    :+:   */
+/*   substr_strcmp_strlen.c.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:34:05 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/12 09:38:22 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:56:35 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-int	strncmp_ps(char *s1, char *s2, size_t n)
+int	strcmp_ps(char *s1, char *s2)
 {
 	size_t	i;
 
 	i = 0;
-	if (strlen_ps(s1) != strlen_ps(s2))
-		return (-1);
-	while (i < n && (s1[i] != '\0' || s2[i] != '\0'))
+	while (s1[i] != '\0' || s2[i] != '\0')
 	{
 		if (s1[i] != s2[i])
 			return (-1);
 		i++;
 	}
-
 	return (1);
 }
 
@@ -37,4 +34,30 @@ int	strlen_ps(char *str)
 	while (str[i] != '\0')
 		i++;
 	return (i);
+}
+
+char	*substr_ps(char *s, unsigned int start, size_t len)
+{
+	size_t	i;
+	char	*str;
+	size_t	len_s;
+
+	i = 0;
+	if (!s)
+		return (NULL);
+	len_s = strlen_ps(s);
+	if (start >= len_s)
+		len = 0;
+	else if (len_s - start < len)
+		len = len_s - start;
+	str = malloc(sizeof(char) * (len + 1));
+	if (!str)
+		return (NULL);
+	while (len > i)
+	{
+		str[i] = s[start + i];
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
 }
