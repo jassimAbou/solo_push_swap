@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 19:37:11 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:08:17 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,13 +21,14 @@ static int	main_helper_ps(char **av, t_all *pswap)
 	while (av[i])
 	{
 		checker = parsing_ps(av, &i, pswap);
-		if (checker == -1 || pswap->a.size < 2)
+		if (checker == -1)
 			return (-1);
 		i++;
 	}
 	checker = check_dup(pswap->a.head);
-	if (checker == -1)
+	if (checker == -1)//|| pswap->a.size < 2
 		return (-1);
+	call_flags(pswap);
 	return (1);
 }
 
@@ -45,7 +46,6 @@ int	main(int ac, char **av)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	
 	freeyer_ps(&pswap);
 	return (0);
 }

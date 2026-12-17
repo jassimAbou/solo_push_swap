@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   atoi_flag_checkdup.c                               :+:      :+:    :+:   */
+/*   parsing_helpers.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 19:38:30 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:28:34 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	check_dup(t_list *header)
 	return (1);
 }
 
-int	flag_brancher(char *str, t_all *pswap)
+int	check_flags(char *str, t_all *pswap)
 {
 	if (strcmp_ps("--simple", str) == 1)
 		pswap->levels = SIMPLE;
@@ -74,4 +74,18 @@ int	flag_brancher(char *str, t_all *pswap)
 	else
 		return (-1);
 	return (1);
+}
+
+void	call_flags(t_all *pswap)
+{
+	if (pswap->levels == ADAPTIVE)
+		adaptive_ps(pswap);
+	if (pswap->levels == SIMPLE)
+		simple_ps(pswap);
+	else if (pswap->levels == MEDIUM)
+		medium_ps(pswap);
+	// else if (pswap->levels == COMPLEX)
+	// 	complex_ps(pswap);
+	// if (pswap->bench == 1)
+	// 	// bench function
 }

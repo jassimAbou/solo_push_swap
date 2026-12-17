@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:42:38 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 19:34:08 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:28:54 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ void	all_init(t_all *pswap)
 	pswap->op.sb = 0;
 	pswap->op.ss = 0;
 	pswap->bench = 0;
-	pswap->op_write = 0;
 }
 
 void	freeyer_ps(t_all *pswap)

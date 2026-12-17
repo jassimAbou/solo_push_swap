@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:15:33 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 18:46:03 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:41:50 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	parsing_ps(char **av, int *i, t_all *pswap)
 
 	if (av[*i][0] == '-' && av[*i][1] == '-')
 	{
-		checker = flag_brancher(av[*i], pswap);
+		checker = check_flags(av[*i], pswap);
 		if (checker == -1)
 			return (-1);
 	}

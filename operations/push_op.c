@@ -6,13 +6,13 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 14:17:32 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 17:42:40 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:19:54 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void push_ps(t_stack *in, t_stack *going)
+static void	push_ps(t_stack *in, t_stack *going)
 {
 	t_list	*temp;
 

@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 19:32:36 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:51:57 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@ typedef struct s_all
 	t_strategy	levels;
 	double		disorder;
 	int			bench;
-	int			op_write;
 }	t_all;
 
 /*parsing*/
@@ -73,7 +72,8 @@ void	all_init(t_all *pswap);
 int		parsing_ps(char **av, int *i, t_all *pswap);
 int		check_dup(t_list *header);
 int		atoi_ps(char *str, long *res);
-int		flag_brancher(char *str, t_all *pswap);
+int		check_flags(char *str, t_all *pswap);
+void	call_flags(t_all *pswap);
 void	freeyer_ps(t_all *pswap);
 
 /*libft tweaked functions*/
@@ -96,7 +96,7 @@ int		square_root_ps(int n);
 
 void	simple_ps(t_all *pswap);
 void	medium_ps(t_all *pswap);
-void	complex_ps(t_all *pswap);
+// void	complex_ps(t_all *pswap);
 void	adaptive_ps(t_all *pswap);
 
 /*operations*/
