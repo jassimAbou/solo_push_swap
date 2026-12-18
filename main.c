@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/17 15:08:17 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/18 12:17:14 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,11 @@ static int	main_helper_ps(char **av, t_all *pswap)
 		i++;
 	}
 	checker = check_dup(pswap->a.head);
-	if (checker == -1)//|| pswap->a.size < 2
+	if (checker == -1 || pswap->a.size < 2)
 		return (-1);
 	call_flags(pswap);
+	if (pswap->bench == 1)
+		bench_ps(pswap);
 	return (1);
 }
 

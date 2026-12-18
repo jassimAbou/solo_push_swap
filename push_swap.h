@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/17 14:51:57 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/18 11:56:12 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,7 @@ char	**split_ps(char *s, char c);
 
 void	indexing_ps(t_all *pswap);
 int		square_root_ps(int n);
+void	disorder_ps(t_all *pswap);
 
 void	simple_ps(t_all *pswap);
 void	medium_ps(t_all *pswap);
@@ -115,5 +116,11 @@ void	rrr(t_all *pswap);
 void	ra(t_all *pswap);
 void	rb(t_all *pswap);
 void	rr(t_all *pswap);
+
+/*bench*/
+
+void	bench_ps(t_all *pswap);
+void	putstr_err(char *s);
+void	putnbr_err(long n);
 
 #endif
