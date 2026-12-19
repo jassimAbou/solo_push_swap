@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/18 11:56:12 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:11:04 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,6 @@ void	rr(t_all *pswap);
 
 void	bench_ps(t_all *pswap);
 void	putstr_err(char *s);
-void	putnbr_err(long n);
+void	putnbr_err(int n);
 
 #endif

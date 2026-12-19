@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 18:30:11 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/18 10:39:33 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:24:21 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,5 @@ void	adaptive_ps(t_all *pswap)
 	else if (pswap->disorder < 0.5)
 		medium_ps(pswap);
 	else
-		complex_ps(pswap);
+		medium_ps(pswap); // should ne complex
 }

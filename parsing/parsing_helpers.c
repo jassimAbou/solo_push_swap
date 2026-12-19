@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/18 10:41:54 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:33:04 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,12 +80,10 @@ void	call_flags(t_all *pswap)
 {
 	if (pswap->levels == ADAPTIVE)
 		adaptive_ps(pswap);
-	if (pswap->levels == SIMPLE)
+	else if (pswap->levels == SIMPLE)
 		simple_ps(pswap);
 	else if (pswap->levels == MEDIUM)
 		medium_ps(pswap);
 	else if (pswap->levels == COMPLEX)
-		complex_ps(pswap);
-	if (pswap->bench == 1)
-		bench_ps(pswap);
+		medium_ps(pswap); //should be complex
 }

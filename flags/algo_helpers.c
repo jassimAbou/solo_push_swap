@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:57:49 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 18:42:12 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:38:17 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,3 +52,9 @@ int	square_root_ps(int n)
 		return (1);
 	return (i);
 }
+
+// void	is_sorted(t_all *pswap)
+// {
+
+
+// }
